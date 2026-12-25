@@ -1,52 +1,48 @@
-<div align="center">
+<img src="img/portada.webp" width="100%" alt="El Mezquite">
 
-# El Mezquite — Sitio web y POS en tiempo real
+# El Mezquite
 
-**Landing pública + sistema de punto de venta con 3 pantallas sincronizadas en tiempo real para una dark kitchen en operación.**
-<br/>
-*Public website + real-time 3-screen point-of-sale system for a live dark kitchen.*
+Del celular del cliente a la cocina, sin perder un pedido. La página y el punto de venta de una cocina de hamburguesas norteñas en Linares, Nuevo León.
 
-[![Demo](https://img.shields.io/badge/Ver_demo-Live_demo-2EC4B6?style=for-the-badge)](https://mezquite-dk-theta.vercel.app)
-![Estado](https://img.shields.io/badge/Estado-En_producci%C3%B3n-22c55e?style=for-the-badge)
-![Hecho por Kodiak](https://img.shields.io/badge/Hecho_por-Kodiak-0B1F33?style=for-the-badge)
+<a href="https://mezquite.getkodiak.dev"><img src="img/b-probar.png" height="46" alt="Probarlo en vivo"></a> &nbsp; <a href="https://getkodiak.dev/proyectos/el-mezquite"><img src="img/b-explicacion.png" height="46" alt="Ver pantalla por pantalla"></a>
 
-<img src="https://skillicons.dev/icons?i=nextjs,ts,react,supabase,postgres,tailwind,vercel&theme=dark" alt="Stack" />
+<img src="img/en-uso.webp" width="100%" alt="Video corto de El Mezquite en uso">
 
-</div>
+## El problema
 
-<!-- Agrega aquí una captura grande del sitio (guárdala en /docs):
-<p align="center"><img src="docs/landing.png" width="90%" alt="Landing de El Mezquite" /></p>
--->
+Los pedidos llegaban por varios lados, y cobrar, cocinar, repartir y cuadrar la caja eran tareas separadas.
 
----
+## Lo que hicimos
 
-## El problema · The problem
+Un solo sistema con dos caras: la página donde el cliente pide y el punto de venta donde el equipo cobra, prepara, entrega y cierra la caja. Un pedido hecho en el celular aparece solo en la cocina.
 
-El Mezquite es una dark kitchen en Linares, N.L. (hamburguesas, tacos de arrachera y entradas) que trabaja solo a domicilio, de miércoles a lunes por la noche. Necesitaba **presencia en línea con su menú** y una forma de **coordinar caja, cocina y reparto en tiempo real** durante el servicio.
+## Pantalla por pantalla
 
-> *A delivery-only kitchen needed an online presence and a way to coordinate cashier, kitchen and delivery in real time.*
+### Para quien pide y para el equipo
 
-## Funcionalidades · Features
+<table>
+<tr>
+<td valign="top" width="50%"><img src="img/menu.webp" alt="Pide desde su celular"><br><b>Pide desde su celular</b><br>Con extras y salsas. Lo agotado no se puede pedir.</td>
+<td valign="top" width="50%"><img src="img/ordenes.webp" alt="Órdenes en vivo"><br><b>Órdenes en vivo</b><br>Cada pedido entra con sus datos y su pago.</td>
+</tr>
+<tr>
+<td valign="top" width="50%"><img src="img/cocina.webp" alt="Pantalla de cocina"><br><b>Pantalla de cocina</b><br>Lo nuevo, lo que se prepara y lo que ya está.</td>
+<td valign="top" width="50%"><img src="img/reparto.webp" alt="Vista del repartidor"><br><b>Vista del repartidor</b><br>La dirección, el teléfono y la ruta de cada entrega.</td>
+</tr>
+</table>
 
-### Sitio público
-- Historia y misión del negocio con identidad norteña.
-- **Menú completo** administrable desde el panel (platillos, precios, disponibilidad y destacados).
-- **Feed de Instagram integrado automáticamente** (@elmezquitedk).
-- Botón de **pedido directo por WhatsApp**.
-- Animaciones de scroll con Framer Motion.
+### Para el dueño
 
-### Sistema POS (3 pantallas, cada una con su login)
-| Pantalla | Ruta | Qué hace |
-|---|---|---|
-| Caja | `/pos/caja` | Captura y gestión de pedidos. |
-| Cocina | `/pos/cocina` | Pantalla tipo KDS (Kitchen Display System) con lo que hay que preparar. |
-| Repartidor | `/pos/repartidor` | Pedidos asignados, marcar como entregado, link a Google Maps y resumen de efectivo a rendir. |
-| Admin | `/pos/admin/menu` | Edición de platillos, precios, disponibilidad y destacados de la home. |
+<table>
+<tr>
+<td valign="top" width="50%"><img src="img/inventario.webp" alt="Lo que se acabó"><br><b>Lo que se acabó</b><br>Apaga un platillo y deja de venderse en la página.</td>
+<td valign="top" width="50%"><img src="img/reportes.webp" alt="Cómo va la venta"><br><b>Cómo va la venta</b><br>Lo vendido, lo más pedido y las horas con más gente.</td>
+</tr>
+</table>
 
-- **Sincronización en tiempo real** entre las 3 pantallas vía Supabase Realtime, sin servidor de sockets propio.
-- **Detección de conexión** en tiempo real para avisar si una pantalla se desconecta.
+Los nombres y las cantidades de las imágenes son de ejemplo.
 
-## Arquitectura · Architecture
+## Arquitectura
 
 ```mermaid
 flowchart LR
@@ -59,42 +55,28 @@ flowchart LR
     DB --> W["Sitio público"]
 ```
 
-## Stack
+## Tecnología
 
 | Capa | Tecnología |
 |---|---|
-| Frontend | Next.js · React · TypeScript · Tailwind CSS · Framer Motion |
+| Frontend | Next.js, React, TypeScript, Tailwind CSS, Framer Motion |
 | Backend / Datos | Supabase (PostgreSQL, Auth, Realtime) |
 | Despliegue | Vercel |
-| Integraciones | Instagram feed · WhatsApp |
+| Integraciones | Instagram feed, WhatsApp |
 
-## Capturas · Screenshots
+## Código
 
-<!-- Agrega tus capturas en /docs y descomenta:
-| Caja | Cocina | Repartidor |
-|---|---|---|
-| ![Caja](docs/caja.png) | ![Cocina](docs/cocina.png) | ![Repartidor](docs/repartidor.png) |
--->
+El código es privado por acuerdo con el cliente. Puedo enseñarlo funcionando en una llamada.
 
-## Próximos pasos · Roadmap
+<details>
+<summary><b>In English</b></summary>
 
-- [x] Gestión de destacados y fotos reales del menú
-- [x] Mejoras al panel de repartidor
-- [x] Detección de conexión en tiempo real
-- [ ] POS como **PWA instalable** (PC de caja y tablet de cocina)
-- [ ] **Impresión automática de tickets** en impresora térmica
-- [ ] Dominio propio
-- [ ] Animaciones avanzadas con GSAP / Three.js
+<br>
 
-## Código · Source code
+Online ordering and real-time point of sale (cashier, kitchen, delivery) for a burger kitchen in northern Mexico. [Try it live](https://mezquite.getkodiak.dev). The source code is private under client agreement.
 
-El código fuente es **privado**. Puedo mostrar una demostración en vivo en entrevista.
-<br/>*Source code is private — live walkthrough available on request.*
+</details>
 
 ---
 
-<div align="center">
-
-Desarrollado por **[Alfonso Méndez](https://github.com/meyern01)** · **[Kodiak](https://getkodiak.dev)**
-
-</div>
+Hecho por [Alfonso Méndez](https://github.com/meyern01) en [Kodiak](https://getkodiak.dev). ¿Quieres algo así para tu negocio? Escribe a [contacto@getkodiak.dev](mailto:contacto@getkodiak.dev).
